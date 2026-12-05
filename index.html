@@ -1,1 +1,59 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYVO Face Attendance</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+.box {
+  max-width: 500px;
+  margin: auto;
+  background: #1d293b;
+  padding: 20px;
+  border-radius: 15px;
+}
+video {
+  width: 100%;
+  background: black;
+  border-radius: 12px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #16a36a;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>SYVO Face Attendance</h2>
+<p>Employee Attendance System</p>
+<video id="camera" autoplay muted playsinline></video>
+<button onclick="startCamera()">Start Camera</button>
+<p id="status">Camera not started</p>
+</div>
+<script>
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video:true});
+    document.getElementById("camera").srcObject = stream;
+    document.getElementById("status").textContent = "Camera Started Successfully";
+  } catch(error) {
+    document.getElementById("status").textContent = error.message;
+  }
+}
+</script>
+</body>
+</html>
